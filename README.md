@@ -41,7 +41,7 @@ The digest and package versions are dated baselines. A later rebuild can fail if
 
 ## Publishing
 
-The publishing workflow builds and checks the image, then pushes a versioned tag and `latest` to GHCR using the repository's ephemeral `GITHUB_TOKEN`. It has no access to a home server, private configuration or deployment credentials. Existing version tags are not overwritten. Publishing does not deploy the image anywhere.
+The publishing workflow builds and checks the image, then pushes a versioned tag and `latest` to GHCR using the repository's ephemeral `GITHUB_TOKEN`. For tagged builds, a separate job creates a GitHub Release entry after publication succeeds. It has no access to a home server, private configuration or deployment credentials. Existing version tags are not overwritten. Publishing does not deploy the image anywhere.
 
 The public workflow publishes reviewed source on a version-tag push or manual dispatch. It is separate from any operator's private updater. An operator may apply approved-line patches automatically with isolated testing, consistent backups, checked rollback and explicit review of new release lines. No private updater configuration or credentials belong in this repository. See [CHANGELOG.md](CHANGELOG.md) for published baselines.
 
