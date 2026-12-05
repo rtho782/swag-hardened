@@ -2,15 +2,14 @@
 
 A small, reproducible derivative of [LinuxServer.io SWAG](https://github.com/linuxserver/docker-swag): a pinned official base, pinned Alpine security packages, and an explicit three-module NGINX profile.
 
-Image: `ghcr.io/rtho782/swag-hardened:5.9.0-ls496-20261030-r1` (Linux amd64).
+The [published images](https://github.com/rtho782/swag-hardened/pkgs/container/swag-hardened) are available for Linux amd64. Use a version tag to pin a deployment. The Dockerfile and package lock in the matching Git tag identify the exact inputs.
 
 ## What changes
 
-- Alpine 3.24.3, Python 3.14.10, curl 8.23.0 and Brotli 1.2.1 security packages are pinned in `alpine-packages.lock`.
-- The Alpine-signed NAXSI package matches NGINX 1.30.6 exactly.
+- Alpine packages, including NGINX, NAXSI and curl, are pinned in `alpine-packages.lock`.
+- The build checks that the Alpine-signed NAXSI package matches NGINX exactly.
 - Only NAXSI, NDK and set-misc are dynamically loaded. Sixteen unused module loads are disabled; their packages remain installed for upstream compatibility.
-- The upstream NGINX binary, SWAG entrypoint and certificate tooling are retained.
-- Official SWAG 5.9.0-ls496 supplies Certbot, ACME and the Cloudflare DNS plugin 5.9.0. The derivative retains curl/libcurl 8.23.0, newer than this official base's 8.22.0.
+- The SWAG entrypoint and certificate tooling come from the pinned upstream image. NGINX and curl can receive newer signed Alpine patches between upstream image releases.
 
 The module profile supports the operator configuration against which it was tested. It intentionally excludes Perl, XSLT, image filters, Brotli, WebDAV, mail, stream, RTMP, Redis and other optional features. Review configuration compatibility before using it with another deployment.
 

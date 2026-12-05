@@ -9,6 +9,14 @@ for f in /etc/nginx/modules/*.conf; do
         *) mv -f "$f" /etc/nginx/modules-disabled/ ;;
     esac
 done
+# Alpine's stream APK also supplies an active config in a separate include.
+# Remove only the package-owned default. Leave operator configs for review.
+stream_config=/etc/nginx/conf.d/stream.conf
+if [ -e "$stream_config" ]; then
+    apk info --who-owns "$stream_config" |
+        grep -Eq ' is owned by nginx-mod-stream-[0-9]'
+    mv -f "$stream_config" /etc/nginx/modules-disabled/stream.conf
+fi
 test -f /etc/nginx/modules/10_devel_kit.conf
 test -f /etc/nginx/modules/10_http_naxsi.conf
 test -f /etc/nginx/modules/20_http_set_misc.conf
