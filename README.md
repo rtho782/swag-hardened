@@ -2,7 +2,7 @@
 
 A small, reproducible derivative of [LinuxServer.io SWAG](https://github.com/linuxserver/docker-swag): a pinned official base, pinned Alpine security packages, and an explicit three-module NGINX profile.
 
-The [published images](https://github.com/rtho782/swag-hardened/pkgs/container/swag-hardened) are available for Linux amd64. Use a version tag to pin a deployment. The Dockerfile and package lock in the matching Git tag identify the exact inputs.
+Images are available for Linux amd64. Use a version tag to pin a deployment. The Dockerfile and package lock in the matching Git tag identify the exact inputs. [Latest release and pull command](https://github.com/rtho782/swag-hardened/releases/latest) · [Container registry](https://github.com/rtho782/swag-hardened/pkgs/container/swag-hardened)
 
 ## What changes
 
@@ -27,6 +27,17 @@ This image packages the matching Alpine-signed module. **It does not supply or e
 
 Official SWAG does not currently package NAXSI. Our inference, **not a confirmed LinuxServer explanation**, is that generic reverse-proxy users run very different applications: useful blocking policies require application-specific tuning, introduce false positives, and add module compatibility and support work. Keeping that optional is understandable. The maintained NAXSI fork documents this tuning requirement; the original repository was archived.
 
+## HTTP/2 and HTTP/3
+
+HTTP/2 is compiled into NGINX. Listener settings in your SWAG configuration control whether clients can negotiate it. Prefer HTTP/1.1 where multiplexing provides little benefit. The stable 1.30.7 release fixed CVE-2026-123007 and CVE-2026-123633. The December 2026 image ships NGINX 1.30.8 with both fixes. Check current advisories before enabling HTTP/2. [NGINX security advisories](https://nginx.org/en/security_advisories.html)
+
+Use `http2 on;` on the HTTPS virtual hosts that need it and remove legacy `http2` parameters from shared `listen` directives. Verify TLS negotiation and test sign-in, uploads, and WAF inspection over HTTP/2 and HTTP/1.1. Turn HTTP/2 off before rolling back to an affected image. Enable HTTP/3 and publish UDP 443 only if you intend to serve QUIC. [NGINX HTTP/2 configuration](https://nginx.org/en/docs/http/ngx_http_v2_module.html) · [SWAG QUIC configuration](https://docs.linuxserver.io/images/docker-swag/#quic-support)
+
+## Deployment hardening
+
+- Enforce an outbound allowlist outside the proxy container for required upstreams, the DNS resolver, and other dependencies. Include same-bridge traffic when verifying that unrelated containers and management ports are unreachable.
+- Keep configuration and static content read-only to NGINX workers. For stronger isolation, separate certificate renewal and ban enforcement from the proxy, then test non-root NGINX with read-only mounts and minimal capabilities. SWAG's built-in read-only mode disables Fail2ban, so verify the replacement ban path before switching. [SWAG read-only operation](https://docs.linuxserver.io/images/docker-swag/#read-only-operation)
+
 ## Build and verify
 
 ```sh
@@ -43,7 +54,7 @@ The digest and package versions are dated baselines. A later rebuild can fail if
 
 The publishing workflow builds and checks the image, then pushes a versioned tag and `latest` to GHCR using the repository's ephemeral `GITHUB_TOKEN`. For tagged builds, a separate job creates a GitHub Release entry after publication succeeds. It has no access to a home server, private configuration or deployment credentials. Existing version tags are not overwritten. Publishing does not deploy the image anywhere.
 
-The public workflow publishes reviewed source on a version-tag push or manual dispatch. It is separate from any operator's private updater. An operator may apply approved-line patches automatically with isolated testing, consistent backups, checked rollback and explicit review of new release lines. No private updater configuration or credentials belong in this repository. See [CHANGELOG.md](CHANGELOG.md) for published baselines.
+The public workflow publishes reviewed source on a version-tag push or manual dispatch. It is separate from any operator's private updater. An operator may apply approved-line patches automatically with isolated testing, consistent backups, checked rollback and explicit review of new release lines. No private updater configuration or credentials belong in this repository. [GitHub Releases](https://github.com/rtho782/swag-hardened/releases) · [Earlier build notes](CHANGELOG.md)
 
 ## Maintenance
 
