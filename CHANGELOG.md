@@ -1,5 +1,11 @@
 # Reviewed image baselines
 
+## 5.12.0-ls508
+
+- Rebase to [LinuxServer SWAG 5.12.0-ls508](https://github.com/linuxserver/docker-swag/releases/tag/5.12.0-ls508) on Alpine 3.24.4. Keep curl and libcurl 8.23.0, NGINX and NAXSI 1.30.9-r0, and the NAXSI, NDK and set-misc module profile.
+- Require matching stable 5.12.x versions of Certbot, ACME and the Cloudflare plugin. Check the dependency fixes in [josepy 2.4.0](https://github.com/certbot/certbot/releases/tag/v5.12.0) and [urllib3 2.8.1](https://github.com/urllib3/urllib3/releases/tag/2.8.1) during publication.
+- Remove the obsolete default version from the manual release form. Tagged builds still derive the image version from the Git tag.
+
 ## 5.9.0-ls496-20261030-r1
 
 - Rebase to official SWAG 5.9.0-ls496, pinned by manifest digest.

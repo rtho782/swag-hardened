@@ -29,7 +29,7 @@ Official SWAG does not currently package NAXSI. Our inference, **not a confirmed
 
 ## HTTP/2 and HTTP/3
 
-HTTP/2 is compiled into NGINX. Listener settings in your SWAG configuration control whether clients can negotiate it. Prefer HTTP/1.1 where multiplexing provides little benefit. The stable 1.30.7 release fixed CVE-2026-123007 and CVE-2026-123633. The December 2026 image ships NGINX 1.30.8 with both fixes. Check current advisories before enabling HTTP/2. [NGINX security advisories](https://nginx.org/en/security_advisories.html)
+HTTP/2 is compiled into NGINX. Listener settings in your SWAG configuration control whether clients can negotiate it. Prefer HTTP/1.1 where multiplexing provides little benefit. The stable 1.30.7 release fixed CVE-2026-123007 and CVE-2026-123633. Check the NGINX pin in the [release's package lock](alpine-packages.lock) against current [NGINX security advisories](https://nginx.org/en/security_advisories.html) before enabling HTTP/2.
 
 Use `http2 on;` on the HTTPS virtual hosts that need it and remove legacy `http2` parameters from shared `listen` directives. Verify TLS negotiation and test sign-in, uploads, and WAF inspection over HTTP/2 and HTTP/1.1. Turn HTTP/2 off before rolling back to an affected image. Enable HTTP/3 and publish UDP 443 only if you intend to serve QUIC. [NGINX HTTP/2 configuration](https://nginx.org/en/docs/http/ngx_http_v2_module.html) · [SWAG QUIC configuration](https://docs.linuxserver.io/images/docker-swag/#quic-support)
 
@@ -57,6 +57,8 @@ The publishing workflow builds and checks the image, then pushes a versioned tag
 The public workflow publishes reviewed source on a version-tag push or manual dispatch. It is separate from any operator's private updater. An operator may apply approved-line patches automatically with isolated testing, consistent backups, checked rollback and explicit review of new release lines. No private updater configuration or credentials belong in this repository. [GitHub Releases](https://github.com/rtho782/swag-hardened/releases) · [Earlier build notes](CHANGELOG.md)
 
 ## Maintenance
+
+The SWAG 5.12 baseline uses Certbot 5.12, ACME and the Cloudflare plugin from the upstream image. [Certbot 5.11](https://github.com/certbot/certbot/releases/tag/v5.11.0) changed the default ECDSA curve to P-384. Check key reuse and curve settings, then [test renewal against staging](https://eff-certbot.readthedocs.io/en/stable/using.html#renewing-certificates) before deploying. Existing live certificates do not require immediate replacement for this upgrade.
 
 Routine security updates can be built from the same approved release lines. Alpine release changes, NGINX series/ABI changes and major SWAG changes require compatibility review, including the three-module package filenames. Read upstream release notes and security advisories; do not interpret an image tag or an advisory scan as a guarantee against unknown vulnerabilities.
 

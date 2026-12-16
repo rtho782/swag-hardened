@@ -7,7 +7,6 @@ on:
       version:
         description: New immutable image version
         required: true
-        default: 5.9.0-ls496-20261030-r1
 permissions:
   contents: read
 concurrency:
