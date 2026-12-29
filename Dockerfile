@@ -1,9 +1,9 @@
 # Generated from a verified, guarded SWAG build.
-FROM lscr.io/linuxserver/swag@sha256:e777411b50e12917ccef20882c2fd5ba019b139ed064602171827ccff49d6cb2
+FROM lscr.io/linuxserver/swag@sha256:ec9c81261334e9294d8ef1e9cef4bbde3a617955942482a9d4c0139b79b463ab
 LABEL org.opencontainers.image.title="RTHO hardened SWAG" \
       org.opencontainers.image.source="https://github.com/rtho782/swag-hardened" \
-      org.opencontainers.image.version="5.12.1-ls511-20261227-ad5577bb8dad" \
-      org.opencontainers.image.base.name="lscr.io/linuxserver/swag@sha256:e777411b50e12917ccef20882c2fd5ba019b139ed064602171827ccff49d6cb2"
+      org.opencontainers.image.version="5.12.1-ls512-20261229-dbb36ced47a7" \
+      org.opencontainers.image.base.name="lscr.io/linuxserver/swag@sha256:ec9c81261334e9294d8ef1e9cef4bbde3a617955942482a9d4c0139b79b463ab"
 COPY alpine-packages.lock /usr/local/share/rtho-swag/alpine-packages.lock
 COPY module-policy.sh /usr/local/lib/rtho-swag/module-policy.sh
 RUN sed -i 's|http://|https://|g' /etc/apk/repositories \
